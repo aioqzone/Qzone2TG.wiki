@@ -8,14 +8,14 @@ For the docker image go to: https://hub.docker.com/r/jamzumsum/qzone2tg
 
 ``` shell
 mkdir -p ~/qzone2tg-data/config && \
-wget -O ~/qzone2tg-data/config/config.yml \
+wget -O ~/qzone2tg-data/config/config.yaml \
     https://raw.githubusercontent.com/JamzumSum/Qzone2TG/master/misc/example.yaml
 ```
 
 2. 修改配置文件
 
 ``` shell
-vim ~/qzone2tg-data/config/config.yml
+vim ~/qzone2tg-data/config/config.yaml
 ```
 
 3. 创建并运行容器
