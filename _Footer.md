@@ -1,0 +1,1 @@
+Sync from [doc/config.md](https://github.com/JamzumSum/Qzone2TG/blob/2.0.0d/doc/config.md).
