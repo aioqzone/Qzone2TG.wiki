@@ -5,10 +5,10 @@
 telegram.vendor.ptb_urllib3.urllib3.exceptions.ProtocolError: ('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None))
 ~~~
 - A:
-  - 原因不明
-  - 可能是触发了代理服务商的DDOS保护
-  - 如果你使用polling + 代理, 请尝试使用webhook
-  - 否则请开issue
+  - 可能是触发了代理服务商的DDOS保护, 也可能和国内混乱的DNS解析有关.
+  - 确切地说, 这是一个网络环境问题. 具体地说, 找不到症结所在)
+  - 如果你使用代理, 请尝试跟踪代理过程, 检查是否有显而易见的错误(如TG IP未经代理被直接请求)
+  - 条件允许可以尝试webhook
 
 ---
 
