@@ -33,3 +33,13 @@ python src/__main__.py
 ### Docker容器
 
 参见[Docker部署](https://github.com/JamzumSum/Qzone2TG/wiki/Docker%E9%83%A8%E7%BD%B2#配置Secret%20Service).
+
+## PYTHONPATH
+
+如果您使用源码安装, 通常需要配置`PYTHONPATH`, 否则可能会有找不到`qzone2tg`的问题.
+`PYTHONPATH`是一个环境变量, 您可以使用任何您喜欢的方式来配置此变量.
+比如:
+- Linux: `export PYTHONPATH=src:$PYTHONPATH`
+- Windows: `$env:PYTHONPATH="src;$env:PYTHONPATH"` (未经测试)
+
+其他方式如`.env`, IDE配置等均可能有效.
