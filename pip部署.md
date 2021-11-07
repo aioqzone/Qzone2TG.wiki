@@ -40,7 +40,7 @@ pip install .
 cp misc/example.yaml config/config.yaml
 ```
 
-最后, 将`src`添加到`PYTHONPATH`中. 参见[wiki](../Q&A#PYTHONPATH)
+最后, 将`src`添加到`PYTHONPATH`中. 参见[wiki](./Q&A#PYTHONPATH)
 
 > 更新版本: `git fetch`
 
@@ -52,8 +52,10 @@ cp misc/example.yaml config/config.yaml
 # 安装到site-package
 pip install git+https://github.com/JamzumSum/Qzone2TG.git
 # 构建工作区
-mkdir Qzone2TG && cd Qzone2TG
-mkdir config
+mkdir Qzone2TG && cd Qzone2TG && mkdir config
+# 下载配置文件示例, 或者也可以参考wiki自行编写
+wget -O ./config/config.yaml \
+      https://raw.githubusercontent.com/JamzumSum/Qzone2TG/master/misc/example.yaml
 ```
 
 > 更新版本: `pip install -U Qzone2TG`
@@ -62,4 +64,4 @@ mkdir config
 
 ### 3️⃣安装源码包或wheel
 
-从[release](../../releases)下载构建好的`.tar.gz`或`.whl`文件, `pip install <此文件>`
+从[release](../releases)下载构建好的`.tar.gz`或`.whl`文件, `pip install <此文件>`

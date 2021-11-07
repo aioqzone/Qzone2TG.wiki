@@ -5,7 +5,7 @@
 ## 配置
 
 webhook在`bot`部分有专门的配置: 
-(完整配置以[配置文档][1]为准)
+(完整配置以[配置文档](./配置文档)为准)
 ~~~ yaml
   webhook:
     # 服务器地址, 重要
@@ -61,5 +61,3 @@ nginx对应配置:
 ~~~
 
 仅供参考.
-
-[1]: https://github.com/JamzumSum/Qzone2TG/wiki/%E9%85%8D%E7%BD%AE%E6%96%87%E6%A1%A3 "配置文档"

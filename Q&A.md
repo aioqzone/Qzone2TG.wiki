@@ -33,7 +33,7 @@ python src/qzone2tg
 
 ### Docker容器
 
-参见[Docker部署](./Docker部署#配置Secret%20Service).
+参见[Docker部署](./Docker部署#配置Secret-Service).
 
 ---
 

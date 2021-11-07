@@ -1,12 +1,10 @@
 # Docker部署
 
-## Get Started: Run from Docker Image
+本页面为您介绍两种使用docker部署Qzone2TG的方案.
 
-For the docker image go to: https://hub.docker.com/r/jamzumsum/qzone2tg
+## 配置Secret Service
 
-### 配置Secret Service
-
-> 尽管您可以在运行容器时从命令行传递密码, 但保留这一功能的初衷仅仅是为了方便构建和测试. 我们希望用户使用keyring存储和管理密码.
+> 尽管您可以在运行容器时从命令行传递密码, 但保留这一功能的初衷仅仅是为了方便构建和测试. 我们希望用户使用系统keyring存储和管理密码.
 
 在容器外部、宿主机内:
 
@@ -33,10 +31,16 @@ For the docker image go to: https://hub.docker.com/r/jamzumsum/qzone2tg
 
 > Tips: 您可以使用`screen`, `tmux`等终端复用手段. 
 
-### 启动容器
+## 部署Qzone2TG
+
+### 1️⃣直接使用docker image
+
+> For the docker image, go to: https://hub.docker.com/r/jamzumsum/qzone2tg
+
+#### 启动容器
 
 0. 确保您仍在有dbus-session运行的shell中.
-1. 下载配置文件到挂载目录. (配置文件请参考[wiki][1])
+1. 下载配置文件到挂载目录. (配置文件请参考[wiki](./配置文档))
 
   ``` shell
   # step into volume directory
@@ -73,21 +77,15 @@ For the docker image go to: https://hub.docker.com/r/jamzumsum/qzone2tg
 
 ---
 
-## Advanced: Docker Compose for Reverse Proxy
+### 2️⃣Docker Compose
 
-> The compose file is still in beta, use it __only for test__. 
-> And `config/nginx.conf` is not ready yet.
-
-1. Install `docker-compose`.
-2. Clone the project and step into project root.
-3. set `DBUS_SESSION_BUS_PATH` for variable substitution:
+1. 安装`docker-compose`.
+2. 克隆项目到本地.
+3. 设置 `DBUS_SESSION_BUS_PATH`用于docker compose file的变量替换:
   ~~~ shell
   export DBUS_SESSION_BUS_PATH=${DBUS_SESSION_BUS_ADDRESS#*=}
   ~~~
-3. Edit `docker-compose.yml` to fit your needs.
-3. Run `docker-compose up -d`.
+4. 按需修改 `docker-compose.yml`.
+5. `docker-compose up -d`.
 
-
-
-
-[1]: https://github.com/JamzumSum/Qzone2TG/wiki/%E9%85%8D%E7%BD%AE%E6%96%87%E6%A1%A3 "配置文件"
+> 注: nginx部分未测试, 仅当使用反向代理时增加此容器. `nginx.conf`需要您自行~~copy~~编写. 反向代理的配置参考[wiki](./Webhook配置#反向代理)
