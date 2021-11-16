@@ -66,7 +66,7 @@ mkdir config
 
   ```sh
   xdb-dbus-proxy $DBUS_SESSION_BUS_ADDRESS /tmp/proxybus
-  # 可使用 ctrl+Z 和 bg <tid> 来将前台任务转到后台
+  # 可使用 ctrl+Z 和 bg %<tid> 来将前台任务转到后台
   # 高级用户可以自定义filter等 作者不是高级用户 作者甚至不用docker)
   ```
 
@@ -91,7 +91,6 @@ __前提__: 确保您仍在有 dbus-session 运行的 shell 中; 确保您的当
   docker run -d --net=host \
   --name qzone2tg \                                           # 容器名
   --restart on-failure \                                      # 错误重启
-  --env DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/0/bus \  # 映射DBUS环境变量
   -v $PWD/config:/app/config \                                # 映射配置目录
   -v $PWD/data:/app/data \                                    # 映射数据目录
   -v /tmp/proxybus:/run/user/0/bus \                          # 映射DBUS地址
@@ -107,11 +106,11 @@ __前提__: 确保您仍在有 dbus-session 运行的 shell 中; 确保您的当
 ### 2️⃣Docker Compose
 
 1. 安装`docker-compose`.
-2. 克隆项目到本地.
+2. 克隆项目到本地. 进入项目目录.
 3. 设置`DBUS_SESSION_BUS_PATH`用于docker compose file的变量替换:
 
 ``` shell
-export DBUS_SESSION_BUS_PATH=unix:path=/run/user/0/bus
+export DBUS_SESSION_BUS_PATH=/tmp/proxybus
 ```
 
 4. 按需修改`docker-compose.yml`.
