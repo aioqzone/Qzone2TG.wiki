@@ -88,7 +88,7 @@ __Tips:__ 两种方式是并列关系, 选一种方法即可部署
 __前提__: 确保您仍在有 dbus-session 运行的 shell 中; 确保您的当前位置是上一节中建立的工作目录.
 
   ``` sh
-  docker run -d --net=host \
+  docker run -d --privileged \
   --name qzone2tg \                                           # 容器名
   --restart on-failure \                                      # 错误重启
   -v $PWD/config:/app/config \                                # 映射配置目录
@@ -97,8 +97,10 @@ __前提__: 确保您仍在有 dbus-session 运行的 shell 中; 确保您的当
   jamzumsum/qzone2tg:latest
   ```
 
-> - 当配置为 webhook 模式时，需添加 `-p` 端口映射
-> - 在 docker 容器中访问`Secret Service`的关键在于 __指定`DBUS_SESSION_BUS_ADDRESS`变量__
+- 高级用户: 若 `-u` 指定了容器内用户, 需更改容器内映射地址: `/run/user/{userid}/bus`
+- 当配置为 webhook 模式时，需添加 `-p` 端口映射. (webhook 用户建议探索 2️⃣docker-compose)
+
+> Dev info: 在 docker 容器中访问`Secret Service`的关键在于 __指定`DBUS_SESSION_BUS_ADDRESS`变量__
 以及 __将该变量对应的路径挂载到容器中__.
 
 ---
@@ -107,7 +109,7 @@ __前提__: 确保您仍在有 dbus-session 运行的 shell 中; 确保您的当
 
 1. 安装`docker-compose`.
 2. 克隆项目到本地. 进入项目目录.
-3. 设置`DBUS_SESSION_BUS_PATH`用于docker compose file的变量替换:
+3. 设置`DBUS_SESSION_BUS_PATH`用于 docker-compose.yml 的变量替换:
 
 ``` shell
 export DBUS_SESSION_BUS_PATH=/tmp/proxybus
@@ -120,4 +122,4 @@ export DBUS_SESSION_BUS_PATH=/tmp/proxybus
 docker-compose --project-directory . -f ./docker/docker-compose.yml up -d
 ```
 
-> 注: nginx 部分未测试, 仅当使用反向代理时增加此容器. `nginx.conf`需要您自行~~copy~~编写. 反向代理的配置参考 [wiki](./Webhook配置#反向代理)
+> 注: nginx 部分未测试 (作者凭空写就). 仅当使用反向代理时增加此容器. `nginx.conf`尚需您自行~~copy~~编写. 反向代理的配置参考 [wiki](./Webhook配置#反向代理)
