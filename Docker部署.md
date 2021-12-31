@@ -32,7 +32,7 @@ mkdir config
 1. 安装依赖和工具:
 
   ``` sh
-  apt install -y gnome-keyring xdb-dbus-proxy
+  apt install -y gnome-keyring xdg-dbus-proxy
   pip install -U keyring
   ```
 
@@ -65,7 +65,7 @@ mkdir config
 6. 允许 dbus 到 docker 容器的连接:
 
   ```sh
-  xdb-dbus-proxy $DBUS_SESSION_BUS_ADDRESS /tmp/proxybus
+  xdg-dbus-proxy $DBUS_SESSION_BUS_ADDRESS /tmp/proxybus
   # 可使用 ctrl+Z 和 bg %<tid> 来将前台任务转到后台
   # 高级用户可以自定义filter等 作者不是高级用户 作者甚至不用docker)
   ```
