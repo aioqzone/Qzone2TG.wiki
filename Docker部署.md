@@ -109,14 +109,8 @@ __前提__: 确保您仍在有 dbus-session 运行的 shell 中; 确保您的当
 
 1. 安装`docker-compose`.
 2. 克隆项目到本地. 进入项目目录.
-3. 设置`DBUS_SESSION_BUS_PATH`用于 docker-compose.yml 的变量替换:
-
-``` shell
-export DBUS_SESSION_BUS_PATH=/tmp/proxybus
-```
-
-4. 按需修改`docker-compose.yml`.
-5. 在工作区运行:
+3. 按需修改`docker-compose.yml`. (注意, root用户需开启 `priviledged`)
+4. 在工作区运行:
 
 ``` shell
 docker-compose --project-directory . -f ./docker/docker-compose.yml up -d
