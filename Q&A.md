@@ -9,6 +9,7 @@ telegram.vendor.ptb_urllib3.urllib3.exceptions.ProtocolError: ('Connection abort
   - 可能是触发了代理服务商的DDOS保护, 也可能和国内混乱的DNS解析有关;
   - 尽管可以笼统地说是个网络问题, 但具体问题因人而异;
   - 请尝试跟踪代理过程, 检查是否有显而易见的错误(如TG IP未经代理被直接请求)
+  - 可以先尝试远程DNS, 如v2ray的远程DNS配置, `socks5`协议换`socks5h`等;
   - 条件允许可以尝试在墙外主机部署
 
 ---
